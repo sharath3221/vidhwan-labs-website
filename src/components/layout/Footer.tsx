@@ -137,13 +137,22 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>
-            © {new Date().getFullYear()} Vidhwan Labs. All rights reserved. An innovation brand of Vidhwan Techno Solution (Founded 2022 by women entrepreneurs).
-          </p>
+          <div className="space-y-1 text-center sm:text-left">
+            <div className="font-mono text-[11px] text-brand-cyan tracking-wider uppercase">
+              Technology • Innovation • Learning • People
+            </div>
+            <p>
+              © 2026 Vidhwan Techno Solution. All Rights Reserved. Vidhwan Labs is an innovation brand of Vidhwan Techno Solution (Est. 2022 by women entrepreneurs).
+            </p>
+          </div>
           <div className="flex items-center gap-6">
-            <span className="font-mono text-[11px] text-slate-400">
-              Built with Next.js & TypeScript
-            </span>
+            <Link href="/privacy" className="hover:text-brand-cyan transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-slate-700">•</span>
+            <Link href="/terms" className="hover:text-brand-cyan transition-colors">
+              Terms & Conditions
+            </Link>
           </div>
         </div>
       </div>

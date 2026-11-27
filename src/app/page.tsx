@@ -132,39 +132,102 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          SECTION 2: INTRODUCTION (EDITORIAL LAYOUT)
+          SECTION 2: OUR PHILOSOPHY & THREE CORE PILLARS (BLUEPRINT PAGE 5)
           Headline: "Technology Should Create Possibilities, Not Complexity."
           ========================================================================= */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 bg-midnight-900 border-t border-b border-slate-800">
-        <div className="max-w-5xl mx-auto space-y-10">
-          <FadeIn direction="up">
-            <div className="flex items-center gap-2 mb-3">
-              <Badge variant="cyan">Philosophy & Intent</Badge>
+        <div className="max-w-7xl mx-auto space-y-16">
+          <div className="max-w-5xl mx-auto space-y-8">
+            <FadeIn direction="up">
+              <div className="flex items-center gap-2 mb-3">
+                <Badge variant="cyan">Philosophy & Intent</Badge>
+              </div>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+                Technology Should Create Possibilities, Not Complexity.
+              </h2>
+            </FadeIn>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300 text-base leading-relaxed">
+              <FadeIn direction="up" delay={0.1}>
+                <div className="space-y-3">
+                  <h3 className="font-display font-bold text-xl text-white">
+                    Think Beyond. Build Beyond.
+                  </h3>
+                  <p>
+                    Technology is evolving. Opportunities are expanding. The ability to think differently
+                    has never been more important. We believe the future belongs to those who combine technical
+                    knowledge with creativity, curiosity and problem-solving.
+                  </p>
+                </div>
+              </FadeIn>
+
+              <FadeIn direction="up" delay={0.2}>
+                <p>
+                  At <strong className="text-white font-semibold">Vidhwan Labs</strong>, we view artificial
+                  intelligence not as a promotional buzzword, but as an engineering discipline dedicated to
+                  human empowerment. As the dedicated technology innovation brand of{" "}
+                  <span className="text-brand-cyan font-medium">Vidhwan Techno Solution</span>, our mandate is
+                  to transform experimental research into durable, accessible tools.
+                </p>
+              </FadeIn>
             </div>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
-              Technology Should Create Possibilities, Not Complexity.
-            </h2>
-          </FadeIn>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300 text-base leading-relaxed">
-            <FadeIn direction="up" delay={0.1}>
-              <p>
-                At <strong className="text-white font-semibold">Vidhwan Labs</strong>, we view artificial
-                intelligence not as a promotional buzzword, but as an engineering discipline dedicated to
-                human empowerment. As the dedicated technology and innovation brand of{" "}
-                <span className="text-brand-cyan font-medium">Vidhwan Techno Solution</span>, our mandate is
-                to transform experimental research into durable, accessible tools.
-              </p>
-            </FadeIn>
+          {/* Blueprint Page 5: Three Core Pillars */}
+          <div className="pt-8 border-t border-slate-800">
+            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-brand-cyan font-semibold">
+                Three Strategic Pillars
+              </span>
+              <h3 className="font-display font-bold text-2xl text-white">
+                How Vidhwan Delivers Impact
+              </h3>
+            </div>
 
-            <FadeIn direction="up" delay={0.2}>
-              <p>
-                While parent company Vidhwan Techno Solution builds long-term organizational value through
-                experiential Learning & Development and comprehensive HR Consulting, Vidhwan Labs serves
-                as the technological engine—prototyping multi-agent cognitive platforms, refining algorithmic
-                assessment tools, and demonstrating how purposeful software can fundamentally elevate learning.
-              </p>
-            </FadeIn>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-6 rounded-2xl bg-midnight-950 border border-slate-800 hover:border-brand-cyan/40 transition-all space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-midnight-900 border border-slate-700/60 flex items-center justify-center text-brand-cyan">
+                  <Cpu className="w-5 h-5" />
+                </div>
+                <div className="text-[11px] font-mono text-brand-cyan uppercase">Pillar 01</div>
+                <h4 className="text-base font-bold text-white">AI & Technology Innovation</h4>
+                <p className="text-xs text-brand-cyan font-medium">
+                  "Intelligence that solves real-world problems."
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Through Vidhwan Labs, develop AI-powered applications and intelligent digital experiences,
+                  especially for student development.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-midnight-950 border border-slate-800 hover:border-brand-blue/40 transition-all space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-midnight-900 border border-slate-700/60 flex items-center justify-center text-brand-blue">
+                  <GraduationCap className="w-5 h-5" />
+                </div>
+                <div className="text-[11px] font-mono text-brand-blue uppercase">Pillar 02</div>
+                <h4 className="text-base font-bold text-white">Learning & Development</h4>
+                <p className="text-xs text-brand-blue font-medium">
+                  "Building skills. Developing thinkers. Creating innovators."
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Equip students with emerging technology skills, practical projects, problem-solving and design thinking.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-midnight-950 border border-slate-800 hover:border-brand-mint/40 transition-all space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-midnight-900 border border-slate-700/60 flex items-center justify-center text-brand-mint">
+                  <Users2 className="w-5 h-5" />
+                </div>
+                <div className="text-[11px] font-mono text-brand-mint uppercase">Pillar 03</div>
+                <h4 className="text-base font-bold text-white">HR Consulting</h4>
+                <p className="text-xs text-brand-mint font-medium">
+                  "People are the strength of every successful organisation."
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Help organisations streamline HR operations, strengthen people practices and make informed HR technology decisions.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

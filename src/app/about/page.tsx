@@ -27,30 +27,35 @@ export default function AboutPage() {
   const coreValues = [
     {
       title: "Innovation",
+      meaning: "Continuously explore better ways of solving problems.",
       icon: <Lightbulb className="w-5 h-5 text-brand-cyan" />,
       description:
         "We reject dogma and complacency. Innovation at Vidhwan is disciplined inquiry—embracing experimentation, prototyping with urgency, and engineering technology that delivers tangible real-world progress.",
     },
     {
       title: "Integrity",
+      meaning: "Act with transparency, accountability and responsibility.",
       icon: <ShieldCheck className="w-5 h-5 text-brand-blue" />,
       description:
         "We are honest about what our software does, the maturity of our prototypes, and the realities of technology adoption. We maintain uncompromising transparency with students, partners, and enterprise clients.",
     },
     {
       title: "Learning",
+      meaning: "Embrace curiosity, experimentation and continuous improvement.",
       icon: <GraduationCap className="w-5 h-5 text-brand-mint" />,
       description:
         "Continuous intellectual growth is the heartbeat of our organization. We champion deep cognitive friction, design thinking, and practical problem-solving over passive absorption.",
     },
     {
       title: "Empowerment",
+      meaning: "Unlock the potential of individuals and organisations.",
       icon: <Users2 className="w-5 h-5 text-brand-cyan" />,
       description:
         "True technology amplifies human potential rather than displacing it. We build systems that give students professional confidence, educators pedagogical insights, and teams organizational clarity.",
     },
     {
       title: "Impact",
+      meaning: "Create measurable value through meaningful work.",
       icon: <Target className="w-5 h-5 text-brand-blue" />,
       description:
         "We measure our success not by vanity metrics or hype cycles, but by measurable outcomes: students placed, skill gaps closed, and organizational processes streamlined.",
@@ -198,8 +203,13 @@ export default function AboutPage() {
                   <div className="w-10 h-10 rounded-xl bg-midnight-800 border border-slate-700/60 flex items-center justify-center">
                     {val.icon}
                   </div>
-                  <h3 className="text-lg font-bold text-white">{val.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <div>
+                    <h3 className="text-lg font-bold text-white">{val.title}</h3>
+                    <p className="text-xs text-brand-cyan font-medium mt-1">
+                      "{val.meaning}"
+                    </p>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed pt-2 border-t border-slate-800/80">
                     {val.description}
                   </p>
                 </div>

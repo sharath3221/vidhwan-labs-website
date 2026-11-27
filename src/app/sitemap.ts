@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/hr-consulting",
     "/insights",
     "/contact",
+    "/privacy",
+    "/terms",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
