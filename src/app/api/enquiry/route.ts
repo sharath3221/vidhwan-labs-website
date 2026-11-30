@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { enquirySchema } from "@/lib/validation";
+import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 // Simple in-memory sliding window rate limiter
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
@@ -71,17 +72,47 @@ export async function POST(request: NextRequest) {
 
     const validData = validationResult.data;
 
-    // 5. In production, connect to Supabase PostgreSQL or Resend here if configured
-    // For now, log sanitized payload securely on server
-    console.log("[Enquiry Received - Server Handler]:", {
-      timestamp: new Date().toISOString(),
-      fullName: validData.fullName,
-      email: validData.email,
-      phone: validData.phone || "N/A",
-      organization: validData.organization || "N/A",
-      enquiryType: validData.enquiryType,
-      messageLength: validData.message.length,
-    });
+    // 5. Store in Supabase if configured
+    const supabaseAdmin = getSupabaseAdmin();
+    if (supabaseAdmin) {
+      const { error: dbError } = await supabaseAdmin.from("enquiries").insert({
+        full_name: validData.fullName,
+        email: validData.email,
+        phone: validData.phone || null,
+        organisation: validData.organization || null,
+        enquiry_type: validData.enquiryType,
+        message: validData.message,
+        status: "new",
+        source: "contact_form",
+      });
+
+      if (dbError) {
+        console.error("[Supabase Enquiry Insertion Error]:", dbError);
+      }
+    }
+
+    // 6. In production, trigger transactional email via Resend if configured
+    const resendApiKey = process.env.RESEND_API_KEY;
+    const notificationEmail = process.env.COMPANY_NOTIFICATION_EMAIL;
+    if (resendApiKey && notificationEmail) {
+      try {
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: "Vidhwan Website <enquiries@vidhwanlabs.com>",
+            to: [notificationEmail],
+            subject: `[New Enquiry] ${validData.enquiryType} from ${validData.fullName}`,
+            text: `Name: ${validData.fullName}\nEmail: ${validData.email}\nPhone: ${validData.phone || "N/A"}\nOrg: ${validData.organization || "N/A"}\nType: ${validData.enquiryType}\n\nMessage:\n${validData.message}`,
+          }),
+        });
+      } catch (emailErr) {
+        console.error("[Resend Notification Error]:", emailErr);
+      }
+    }
 
     return NextResponse.json(
       {

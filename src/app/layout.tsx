@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { AiChatbotWidget } from "@/components/chat/AiChatbotWidget";
 
 export const viewport: Viewport = {
   themeColor: "#0B1220",
@@ -77,6 +78,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <AiChatbotWidget />
       </body>
     </html>
   );

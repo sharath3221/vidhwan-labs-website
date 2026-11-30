@@ -12,17 +12,23 @@ This document provides context, conventions, and operational instructions for AI
 - `src/`: Core application code, components, styles, and utilities.
 
 ## 🚀 Implementation & Build Status
-- **Current Phase:** Stage 5 Complete (Application Built & QA Tested).
-- **Production Build:** Run `npm run build` (`next build --webpack`). All 17 routes compile statically in ~2.3 seconds with zero errors.
-- **Routing Structure:** All 7 primary pages (`/`, `/about`, `/ai-solutions`, `/learning-development`, `/hr-consulting`, `/insights`, `/contact`) plus dynamic routes (`/insights/[slug]`), `/api/enquiry`, `/_not-found`, `/sitemap.xml`, and `/robots.txt` are verified.
-- **Backend API:** `/api/enquiry` contains Zod schema parsing, honeypot spam detection, and sliding-window rate limiting.
+- **Current Phase:** Supabase Backend, SQL Migrations & Vidhwan AI Chatbot Assistant Fully Integrated.
+- **Production Build:** Run `npm run build` (`next build --webpack`). All 21 routes (including `/api/chat`, `/api/chat/lead`, `/api/enquiry`) compile statically in ~1.4 seconds with zero errors.
+- **Backend Architecture:**
+  - `supabase/migrations/20261130000000_initial_schema.sql`: 11 normalized PostgreSQL tables with RLS on every table.
+  - `supabase/seed.sql`: Approved seed data from the 15-page blueprint.
+  - `src/lib/supabase/`: Browser client (`client.ts`), privileged server client (`server.ts`), and TypeScript types (`types.ts`).
+  - `src/app/api/enquiry/route.ts`: Zod validation, honeypot protection, sliding-window rate limiting, and Supabase insertion.
+  - `src/app/api/chat/route.ts`: Server-side RAG pipeline, anti-hallucination guardrails, and conversation persistence.
+  - `src/app/api/chat/lead/route.ts`: Consent-driven lead capture directly into `public.enquiries`.
+  - `src/components/chat/AiChatbotWidget.tsx`: Interactive floating chatbot assistant widget.
 - **Documentation:**
-  - `docs/COMPETITION_REPORT.md`: Comprehensive internship competition report covering all Section 22 criteria.
-  - `docs/TEST_REPORT.md`: Audit matrix covering compilation, validation tests, browser and responsive viewports.
-  - `docs/TEAM_CONTRIBUTIONS.md`: Authentic role assignments and contribution logs.
-  - `docs/BRAND_CONTENT.md`: Color tokens, non-fabrication rules, brand endorsement hierarchy.
-  - `docs/PROJECT_PLAN.md`: Roadmap, sitemap, and architecture.
-  - `docs/TECHNICAL_ARCHITECTURE.md`: Stack justification, data flows, and security.
+  - `docs/DATABASE_SCHEMA.md`: ER diagram, table definitions, constraints, and RLS policies.
+  - `docs/API_DOCUMENTATION.md`: Endpoint specifications, payloads, responses, and rate limits.
+  - `docs/SECURITY.md`: Threat model, RLS matrix, honeypot spam defense, and security headers.
+  - `docs/CHATBOT.md`: RAG architecture, system instructions, and lead generation.
+  - `docs/DEPLOYMENT.md`: Supabase migration execution and environment variable setup.
+  - `.env.example`: Template for all required credentials.
 All AI agents must adhere strictly to the 20 workspace rules defined in [GEMINI.md](file:///Users/sharath/Projects/vidhwan-labs-website/GEMINI.md):
 1. Read project reference PDFs and existing docs before deciding.
 2. *Vidhwan Techno Solution Website Blueprint* is the primary source for website structure, branding, and content.
