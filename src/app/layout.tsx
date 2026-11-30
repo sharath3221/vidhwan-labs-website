@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AiChatbotWidget } from "@/components/chat/AiChatbotWidget";
+import { PageJourneyTransition } from "@/components/navigation/PageJourneyTransition";
 
 export const viewport: Viewport = {
   themeColor: "#0B1220",
@@ -77,6 +78,7 @@ export default function RootLayout({
         <main id="main-content" className="flex-1">
           {children}
         </main>
+        <PageJourneyTransition />
         <Footer />
         <AiChatbotWidget />
       </body>
