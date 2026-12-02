@@ -17,9 +17,9 @@ This document provides context, conventions, and operational instructions for AI
 - **Backend Architecture:**
   - `supabase/migrations/20261130000000_initial_schema.sql`: 11 normalized PostgreSQL tables with RLS on every table.
   - `supabase/seed.sql`: Approved seed data from the 15-page blueprint.
-  - `src/lib/supabase/`: Browser client (`client.ts`), privileged server client (`server.ts`), and TypeScript types (`types.ts`).
+  - `src/lib/supabase/`: Browser client (`client.ts`), `@supabase/server` powered server helpers (`server.ts` supporting `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL`), and TypeScript types (`types.ts`).
   - `src/app/api/enquiry/route.ts`: Zod validation, honeypot protection, sliding-window rate limiting, and Supabase insertion.
-  - `src/app/api/chat/route.ts`: Server-side RAG pipeline, anti-hallucination guardrails, and conversation persistence.
+  - `src/app/api/chat/route.ts`: Server-side RAG pipeline (Supabase `chatbot_knowledge` + configurable Gemini model defaulting to `gemini-2.5-flash`), anti-hallucination guardrails, and conversation persistence.
   - `src/app/api/chat/lead/route.ts`: Consent-driven lead capture directly into `public.enquiries`.
   - `src/components/chat/AiChatbotWidget.tsx`: Interactive floating chatbot assistant widget.
 - **Documentation:**

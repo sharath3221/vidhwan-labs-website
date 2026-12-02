@@ -26,17 +26,22 @@
 
 ## 3. Environment Variable Configuration
 
-Configure the following environment variables in your Vercel Project Settings (under **Environment Variables**) or in local `.env.local`:
+Configure the following environment variables in your hosting Project Settings (under **Environment Variables**) or in local `.env`:
 
 ```ini
-# Supabase
+# Supabase Server Configuration (@supabase/server)
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+SUPABASE_SECRET_KEY=sb_secret_...
+SUPABASE_JWKS_URL=https://your-project.supabase.co/auth/v1/.well-known/jwks.json
+
+# Next.js Public Variables (Browser Client)
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOi...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 
 # AI Provider (Optional)
 AI_PROVIDER_API_KEY=AIzaSy...
-AI_MODEL_NAME=gemini-1.5-flash
+AI_MODEL_NAME=gemini-2.5-flash
 
 # Transactional Email (Optional)
 RESEND_API_KEY=re_...

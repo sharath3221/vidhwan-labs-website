@@ -313,10 +313,9 @@ CREATE POLICY "Admins can manage chatbot knowledge"
     TO authenticated
     USING (public.is_admin());
 
--- Full-Text Search GIN index
-CREATE INDEX idx_chatbot_knowledge_fts ON public.chatbot_knowledge USING GIN (
-    to_tsvector('english', title || ' ' || content || ' ' || array_to_string(keywords, ' '))
-);
+-- Full-Text Search GIN index & Keyword Array GIN index
+CREATE INDEX idx_chatbot_knowledge_fts ON public.chatbot_knowledge USING GIN (to_tsvector('english', title || ' ' || content));
+CREATE INDEX idx_chatbot_knowledge_keywords ON public.chatbot_knowledge USING GIN (keywords);
 
 -- =============================================================================
 -- 10. CHATBOT CONVERSATIONS & MESSAGES

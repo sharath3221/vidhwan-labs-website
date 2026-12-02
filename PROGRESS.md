@@ -2,8 +2,8 @@
 
 ## 📌 Status Overview
 - **Project Name:** Vidhwan Labs Website & Backend Architecture
-- **Current Phase:** Supabase Backend & AI Chatbot Integrated & Tested ✅
-- **Last Updated:** 2026-11-30
+- **Current Phase:** Live Supabase Schema, `@supabase/server`, & Gemini 2.5 Flash Integrated & Verified ✅
+- **Last Updated:** 2026-12-02
 
 ---
 
@@ -42,9 +42,9 @@
 - [x] 11 tables with Row Level Security (RLS) on 100% of tables:
   - `admin_profiles`, `admin_audit_logs`, `website_pages`, `services`, `products`, `insights`, `media_assets`, `enquiries`, `chatbot_knowledge`, `chatbot_conversations`, `chatbot_messages`
 - [x] Approved seed dataset (`supabase/seed.sql`) containing blueprint records
-- [x] Supabase client and server-side utilities (`src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`)
+- [x] Official `@supabase/server` SDK (`@supabase/server/core`) integrated in `src/lib/supabase/server.ts` alongside `src/lib/supabase/client.ts`
 - [x] Contact enquiry ingestion Route Handler (`/api/enquiry`) with Supabase insert & optional Resend email dispatch
-- [x] Environment variable template (`.env.example`)
+- [x] Environment variable template (`.env.example`) supporting `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and `SUPABASE_JWKS_URL`
 
 ### Stage 6: Vidhwan AI Chatbot Integration (Completed ✅)
 - [x] Interactive floating widget (`src/components/chat/AiChatbotWidget.tsx`) mounted in `src/app/layout.tsx`
@@ -58,3 +58,5 @@
 - [x] Automated test suite for AI chatbot RAG & guardrails (`tests/chatbot/chatbot.test.ts`)
 - [x] Automated test suite for SQL schema & RLS policies (`tests/database/schema.test.ts`)
 - [x] Next.js production build (`npm run build`) passing 100% with 21 static and dynamic routes pre-rendered
+- [x] Live Supabase schema applied & verified (all 11 tables, 14 services, 1 product, 9 chatbot knowledge entries)
+- [x] Live Gemini API (`gemini-2.5-flash`) & Supabase RAG verification passing end-to-end

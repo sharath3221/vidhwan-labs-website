@@ -118,15 +118,33 @@ export async function POST(request: NextRequest) {
     if (supabaseAdmin) {
       const { data: dbKnowledge } = await supabaseAdmin
         .from("chatbot_knowledge")
-        .select("title, content, category, source_reference")
+        .select("title, content, category, source_reference, keywords")
         .eq("is_active", true)
-        .limit(5);
+        .limit(25);
 
       if (dbKnowledge && dbKnowledge.length > 0) {
-        retrievedContext = dbKnowledge
+        const queryLower = userMessage.toLowerCase();
+        const rankedKnowledge = [...dbKnowledge]
+          .map((item) => {
+            const keywords: string[] = Array.isArray(item.keywords) ? item.keywords : [];
+            const keywordHits = keywords.filter((kw) =>
+              queryLower.includes(kw.toLowerCase())
+            ).length;
+            const textMatch =
+              item.title.toLowerCase().includes(queryLower) ||
+              item.category.toLowerCase().includes(queryLower)
+                ? 1
+                : 0;
+            return { item, score: keywordHits * 2 + textMatch };
+          })
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 5)
+          .map((entry) => entry.item);
+
+        retrievedContext = rankedKnowledge
           .map((k) => `[${k.category} - ${k.title}]: ${k.content}`)
           .join("\n\n");
-        dbKnowledge.forEach((k) => matchedSources.push(k.title));
+        rankedKnowledge.forEach((k) => matchedSources.push(k.title));
       }
     }
 
@@ -146,13 +164,15 @@ export async function POST(request: NextRequest) {
 
     // 2. Generate AI Response
     let assistantReply = "";
-    const aiApiKey = process.env.AI_PROVIDER_API_KEY;
+    let usedModel = "blueprint-rag-engine";
+    const aiApiKey = process.env.AI_PROVIDER_API_KEY || process.env.GEMINI_API_KEY;
+    const aiModelName = process.env.AI_MODEL_NAME || "gemini-2.5-flash";
 
     if (aiApiKey) {
-      // Call configured LLM provider (e.g. Gemini 1.5 Flash via REST)
+      // Call configured Gemini model via REST
       try {
         const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${aiApiKey}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiModelName)}:generateContent?key=${encodeURIComponent(aiApiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -175,11 +195,19 @@ export async function POST(request: NextRequest) {
           }
         );
 
-        const data = await response.json();
-        const candidateText =
-          data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (candidateText) {
-          assistantReply = candidateText.trim();
+        const data = await response.json().catch(() => null);
+        if (!response.ok) {
+          console.error(
+            `[LLM API Error]: HTTP ${response.status} for model ${aiModelName}:`,
+            data?.error?.message || "Request failed"
+          );
+        } else {
+          const candidateText =
+            data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (candidateText) {
+            assistantReply = candidateText.trim();
+            usedModel = aiModelName;
+          }
         }
       } catch (llmErr) {
         console.error("[LLM API Invocation Error]:", llmErr);
@@ -245,7 +273,7 @@ export async function POST(request: NextRequest) {
               role: "assistant",
               message: assistantReply,
               sources: matchedSources,
-              model_name: aiApiKey ? "gemini-1.5-flash" : "blueprint-rag-engine",
+              model_name: usedModel,
             },
           ]);
         }
